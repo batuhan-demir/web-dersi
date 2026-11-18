@@ -1,6 +1,5 @@
-export const events = [
+export const seedEvents = [
   {
-    id: "event-1",
     title: "CTF Atölyesi",
     category: "Atölye",
     capacity: 25,
@@ -10,7 +9,6 @@ export const events = [
     description: "Siber güvenlikte ilk adım: CTF (Capture The Flag) ile temel güvenlik açıklarını öğren.",
   },
   {
-    id: "event-2",
     title: "Game Jam",
     category: "Yarışma",
     capacity: 67,
@@ -20,7 +18,6 @@ export const events = [
     description: "48 saatte takım hâlinde oyun geliştirme",
   },
   {
-    id: "event-3",
     title: "Veri İşleme Sohbeti",
     category: "Söyleşi",
     capacity: 48,
@@ -31,7 +28,6 @@ export const events = [
       "Büyük veri ve veri bilimi alanında uzmanlarla güncel trendler ve kariyer fırsatları üzerine sohbet.",
   },
   {
-    id: "event-4",
     title: "Cloud TEknolojilerine Giriş",
     category: "Seminer",
     capacity: 90,
@@ -41,7 +37,6 @@ export const events = [
     description: "Sunucusuz mimariler ve ücretsiz bulut katmanlarıyla ilk dağıtımını yap.",
   },
   {
-    id: "event-5",
     title: "Mobil Uygulama Atölyesi",
     category: "Atölye",
     capacity: 35,
@@ -51,7 +46,6 @@ export const events = [
     description: "Flutter ile telefonunda çalışan ilk uygulamanı iki saatte kur.",
   },
   {
-    id: "event-6",
     title: "Mezun Buluşması",
     category: "Söyleşi",
     capacity: 120,

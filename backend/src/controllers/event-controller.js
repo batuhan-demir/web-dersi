@@ -1,40 +1,47 @@
-import { events } from "../data/events.js";
+import mongoose from "mongoose";
+import { Event } from "../models/event-model.js";
 
-export function getEvents(req, res) {
-  const { category } = req.query;
-  const list = category ? events.filter((e) => e.category === category) : events;
+export async function getEvents(req, res, next) {
+  try {
+    const filter = req.query.category ? { category: req.query.category } : {};
+    const events = await Event.find(filter).sort({ date: 1 });
 
-  res.json(list);
+    res.json(events);
+  } catch (error) {
+    next(error);
+  }
 }
 
-export function getEventById(req, res) {
-  const event = events.find((e) => e.id === req.params.id);
+export async function getEventById(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404)
+        .json({ error: { message: "Event not found" } });
+    }
 
-  if (!event) {
-    return res.status(404).json({ error: { message: "Event not found" } });
+    const event = await Event.findById(req.params.id);
+
+    if (!event) {
+      return res.status(404)
+        .json({ error: { message: "Event not found" } });
+    }
+
+    res.json(event);
+  } catch (error) {
+    next(error);
   }
-
-  res.json(event);
 }
 
-export function createEvent(req, res) {
-  const { title, category, capacity, date, time, location, description } = req.body ?? {};
+export async function createEvent(req, res, next) {
+  try {
+    const event = await Event.create(req.body ?? {});
 
-  if (!title || !category || !date) {
-    return res.status(400).json({ error: { message: "title, category and date are required" } });
+    res.status(201).json(event);
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ error: { message: error.message } });
+    }
+
+    next(error);
   }
-
-  const newEvent = {
-    id: `event-${Date.now()}`,
-    title,
-    category,
-    capacity: Number(capacity) || 0,
-    date,
-    time: time ?? "",
-    location: location ?? "",
-    description: description ?? "",
-  };
-
-  events.push(newEvent);
-  res.status(201).json(newEvent);
 }
