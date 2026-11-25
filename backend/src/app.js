@@ -21,6 +21,7 @@ app.use((req, res) => {
   res.status(404).json({ error: { message: "Route not found" } });
 });
 
+// eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).json({ error: { message: "Server error" } });
