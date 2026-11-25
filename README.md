@@ -2,7 +2,7 @@ https://batuhandemir-frontend.vercel.app
 
 # Kampüs Etkinlikleri
 
-Canlı adres yukarıdaki satırda (Vercel). Repoda iki uygulama var: `frontend/` (Vite + React + TypeScript, Vercel'de yayında) ve `backend/` (Node + Express REST API, Sprint 7'den itibaren, şimdilik sadece yerelde). `sprint1/`, `sprint2/`, `sprint3/` önceki sprintlerin olduğu gibi bırakılmış hâlleridir.
+Canlı adres yukarıdaki satırda (Vercel). Repoda iki uygulama var: `frontend/` (Vite + React + TypeScript, Vercel'de yayında) ve `backend/` (Node + Express REST API, MongoDB Atlas; şimdilik sadece yerelde). `sprint1/`, `sprint2/`, `sprint3/` önceki sprintlerin olduğu gibi bırakılmış hâlleridir.
 
 ## Backend
 
@@ -10,10 +10,11 @@ Canlı adres yukarıdaki satırda (Vercel). Repoda iki uygulama var: `frontend/`
 cd backend
 cp .env.example .env
 npm install
+npm run seed     # 6 etkinliği veritabanına yazar
 npm run dev      # http://localhost:3000
 ```
 
-Uçlar: `GET /health`, `GET /events`, `GET /events/:id`, `POST /events`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
+Uçlar: `GET /health`, `GET /events` (`?search=`, `?category=`), `GET /events/upcoming`, `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
 
 ## Kurulum ve çalıştırma
 
