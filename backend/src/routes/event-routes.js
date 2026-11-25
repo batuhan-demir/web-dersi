@@ -1,5 +1,12 @@
 import { Router } from "express";
-import { getEvents, getUpcomingEvents, getEventById, createEvent, updateEvent, deleteEvent } from "../controllers/event-controller.js";
+import {
+  getEvents,
+  getUpcomingEvents,
+  getEventById,
+  createEvent,
+  updateEvent,
+  deleteEvent,
+} from "../controllers/event-controller.js";
 
 const router = Router();
 

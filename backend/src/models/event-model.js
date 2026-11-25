@@ -1,51 +1,54 @@
 import mongoose from "mongoose";
 import { formatDate, parseDate } from "../utils/date.js";
 
-const eventSchema = new mongoose.Schema({
+const eventSchema = new mongoose.Schema(
+  {
     title: {
-        type: String,
-        required: true,
-        trim: true,
-        minlength: 3,
-        maxlength: 100,
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 3,
+      maxlength: 100,
     },
     category: {
-        type: String,
-        required: true,
-        trim: true,
-        enum: ["Atölye", "Söyleşi", "Seminer", "Yarışma"],
+      type: String,
+      required: true,
+      trim: true,
+      enum: ["Atölye", "Söyleşi", "Seminer", "Yarışma"],
     },
     capacity: {
-        type: Number,
-        required: true,
-        min: 0,
-        default: 0,
+      type: Number,
+      required: true,
+      min: 0,
+      default: 0,
     },
     date: {
-        type: Date,
-        required: true,
-        set: parseDate,
-        get: formatDate,
+      type: Date,
+      required: true,
+      set: parseDate,
+      get: formatDate,
     },
     time: {
-        type: String,
-        default: "",
+      type: String,
+      default: "",
     },
     location: {
-        type: String,
-        trim: true,
-        default: "",
+      type: String,
+      trim: true,
+      default: "",
     },
     description: {
-        type: String,
-        trim: true,
-        default: "",
-        maxlength: 500,
+      type: String,
+      trim: true,
+      default: "",
+      maxlength: 500,
     },
-}, {
+  },
+  {
     timestamps: true,
     toJSON: { getters: true },
     id: false,
-});
+  },
+);
 
 export const Event = mongoose.model("Event", eventSchema);
