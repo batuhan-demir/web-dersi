@@ -1,0 +1,45 @@
+import bcrypt from "bcryptjs";
+import { User } from "../models/user-model.js";
+
+function badRequest(res, message) {
+  return res.status(400).json({ error: { message } });
+}
+
+function normalizeEmail(email) {
+  return String(email).toLowerCase().trim();
+}
+
+export async function register(req, res, next) {
+  try {
+    const { name, email, password } = req.body ?? {};
+
+    if (!name || !email || !password) {
+      return badRequest(res, "name, email and password are required");
+    }
+
+    if (typeof password !== "string" || password.length < 6) {
+      return badRequest(res, "password must be at least 6 characters");
+    }
+
+    const existing = await User.findOne({ email: normalizeEmail(email) });
+
+    if (existing) {
+      return res.status(409).json({ error: { message: "Email is already registered" } });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    const user = await User.create({ name, email, passwordHash });
+
+    res.status(201).json(user);
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      return badRequest(res, error.message);
+    }
+
+    if (error.code === 11000) {
+      return res.status(409).json({ error: { message: "Email is already registered" } });
+    }
+
+    next(error);
+  }
+}
