@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 import { User } from "../models/user-model.js";
 
 const LOGIN_FAILED = "Invalid email or password";
@@ -76,6 +77,24 @@ export async function login(req, res, next) {
     });
 
     res.json({ token, user });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function me(req, res, next) {
+  try {
+    if (!mongoose.isValidObjectId(req.user.id)) {
+      return unauthorized(res);
+    }
+
+    const user = await User.findById(req.user.id);
+
+    if (!user) {
+      return unauthorized(res);
+    }
+
+    res.json(user);
   } catch (error) {
     next(error);
   }
