@@ -8,13 +8,13 @@ Canlı adres yukarıdaki satırda (Vercel). Repoda iki uygulama var: `frontend/`
 
 ```bash
 cd backend
-cp .env.example .env
+cp .env.example .env   # MONGODB_URI ve JWT_SECRET doldurulur
 npm install
 npm run seed     # 6 etkinliği veritabanına yazar
 npm run dev      # http://localhost:3000
 ```
 
-Uçlar: `GET /health`, `GET /events` (`?search=`, `?category=`), `GET /events/upcoming`, `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
+Uçlar: `GET /health`, `GET /events` (`?search=`, `?category=`), `GET /events/upcoming`, `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id` (yazma uçları JWT ister, yalnız sahibi değiştirebilir); `POST /auth/register`, `POST /auth/login`, `GET /auth/me`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
 
 ## Kurulum ve çalıştırma
 
