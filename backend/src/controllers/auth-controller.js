@@ -1,8 +1,15 @@
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { User } from "../models/user-model.js";
+
+const LOGIN_FAILED = "Invalid email or password";
 
 function badRequest(res, message) {
   return res.status(400).json({ error: { message } });
+}
+
+function unauthorized(res, message = "Unauthorized") {
+  return res.status(401).json({ error: { message } });
 }
 
 function normalizeEmail(email) {
@@ -40,6 +47,36 @@ export async function register(req, res, next) {
       return res.status(409).json({ error: { message: "Email is already registered" } });
     }
 
+    next(error);
+  }
+}
+
+export async function login(req, res, next) {
+  try {
+    const { email, password } = req.body ?? {};
+
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+      return badRequest(res, "email and password are required");
+    }
+
+    const user = await User.findOne({ email: normalizeEmail(email) });
+
+    if (!user) {
+      return unauthorized(res, LOGIN_FAILED);
+    }
+
+    const matches = await bcrypt.compare(password, user.passwordHash);
+
+    if (!matches) {
+      return unauthorized(res, LOGIN_FAILED);
+    }
+
+    const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, {
+      expiresIn: process.env.JWT_EXPIRES_IN || "1h",
+    });
+
+    res.json({ token, user });
+  } catch (error) {
     next(error);
   }
 }
