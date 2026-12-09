@@ -14,12 +14,13 @@ npm run seed     # 6 etkinliği veritabanına yazar
 npm run dev      # http://localhost:3000
 ```
 
-Uçlar: `GET /health`, `GET /events` (`?search=`, `?category=`), `GET /events/upcoming`, `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id` (yazma uçları JWT ister, yalnız sahibi değiştirebilir); `POST /auth/register`, `POST /auth/login`, `GET /auth/me`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
+`backend/.env` içinde `CORS_ORIGIN` frontend adresi olmalı (`http://localhost:5173`). Uçlar: `GET /health`, `GET /events` (`?search=`, `?category=`), `GET /events/upcoming`, `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id` (yazma uçları JWT ister, yalnız sahibi değiştirebilir); `POST /auth/register`, `POST /auth/login`, `GET /auth/me`. REST sözleşmesi ve ayrıntılar [backend/README.md](backend/README.md) içinde; Postman collection `backend/requests/kampus-api.json`.
 
 ## Kurulum ve çalıştırma
 
 ```bash
 cd frontend
+cp .env.example .env   # VITE_API_BASE_URL = backend adresi (http://localhost:3000)
 npm install
 npm run dev      # geliştirme sunucusu, http://localhost:5173
 npm run build    # üretim derlemesi (dist/)
@@ -43,7 +44,7 @@ npm run format   # prettier
 | `/admin/:id/edit` | EditEventPage | Var olan etkinliği düzenleme formu |
 | `*` | NotFoundPage | Eşleşmeyen adresler |
 
-Ekle, güncelle ve sil işlemleri `EventsContext` üzerinden yapılır; sayfa yenilenirse veri `data/events.ts` içindeki başlangıç listesine döner (kalıcı kayıt backend sprintlerinde).
+Etkinlikler, kayıt ve giriş backend API'sinden gelir (Axios, tek ortak istemci `src/api/client.ts`). Giriş yapınca token `localStorage`'da tutulur ve korumalı isteklere `Authorization: Bearer` başlığıyla eklenir; yönetim, ekleme ve düzenleme sayfaları giriş ister, Düzenle ve Sil yalnızca etkinliğin sahibine görünür. Frontend ve backend aynı anda açık olmalı (iki terminal).
 
 ## frontend/src klasörü
 
@@ -55,11 +56,12 @@ Ekle, güncelle ve sil işlemleri `EventsContext` üzerinden yapılır; sayfa ye
 | `components/layout/` | `Header`, `Navigation` (NavLink menü), `Footer`. |
 | `components/events/` | `EventCard`, `EventList`, `EventFilter`, `EventDetail`. |
 | `components/forms/EventForm.tsx` | Controlled etkinlik formu; `initialData`, `submitText`, `onSubmit`. |
-| `context/EventsContext.tsx` | Etkinlik listesi ve `addEvent`, `updateEvent`, `deleteEvent`; `useEvents` hook'u. |
+| `api/` | `client.ts` (Axios istemcisi, token interceptor'ı, hata mesajı), `event-service.ts`, `auth-service.ts`. |
+| `context/EventsContext.tsx` | Etkinlik listesi (API'den), `loading`/`error`, `addEvent`, `updateEvent`, `deleteEvent`; `useEvents` hook'u. |
+| `context/AuthContext.tsx` | Oturum: `user`, `loading`, `login`, `logout`; açılışta token varsa `/auth/me`. |
 | `pages/` | 10 route'un sayfa bileşenleri. |
-| `data/events.ts` | Başlangıç verisi, `CampusEvent[]`. |
-| `types/` | `campus-event.ts` (CampusEvent, Category), `event-form.ts` (EventFormData, EventFormErrors). |
-| `utils/` | `filter-events.ts`, `format-date.ts`, `validate-event.ts` (saf fonksiyonlar). |
+| `types/` | `campus-event.ts` (CampusEvent `_id`/`owner` ile, Category), `event-form.ts`, `user.ts`. |
+| `utils/` | `format-date.ts` (`GG-AA-YYYY` ↔ `YYYY-AA-GG`, görüntüleme), `validate-event.ts`, `event-payload.ts`. |
 
 ## Diğer dosyalar
 

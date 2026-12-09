@@ -6,7 +6,7 @@ Etkinlikleri JSON olarak veren Node + Express sunucusu. Veri MongoDB Atlas'ta (M
 
 ```bash
 cd backend
-cp .env.example .env   # PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN
+cp .env.example .env   # PORT, MONGODB_URI, JWT_SECRET, JWT_EXPIRES_IN, CORS_ORIGIN
 npm install
 npm run seed           # 6 etkinliği veritabanına yazar (öncekileri siler)
 npm run dev            # node --watch, http://localhost:3000
@@ -15,12 +15,13 @@ npm start              # izleme olmadan
 
 ## Ortam değişkenleri
 
-| Değişken         | Açıklama                                                       | Varsayılan |
-| ---------------- | -------------------------------------------------------------- | ---------- |
-| `PORT`           | Sunucunun dinlediği port                                       | `3000`     |
-| `MONGODB_URI`    | MongoDB bağlantı adresi (Atlas ya da yerel)                    | —          |
-| `JWT_SECRET`     | Token imzalama anahtarı (uzun, rastgele; yoksa sunucu açılmaz) | —          |
-| `JWT_EXPIRES_IN` | Token geçerlilik süresi                                        | `1h`       |
+| Değişken         | Açıklama                                                                                                    | Varsayılan |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- | ---------- |
+| `PORT`           | Sunucunun dinlediği port                                                                                    | `3000`     |
+| `MONGODB_URI`    | MongoDB bağlantı adresi (Atlas ya da yerel)                                                                 | —          |
+| `JWT_SECRET`     | Token imzalama anahtarı (uzun, rastgele; yoksa sunucu açılmaz)                                              | —          |
+| `JWT_EXPIRES_IN` | Token geçerlilik süresi                                                                                     | `1h`       |
+| `CORS_ORIGIN`    | Tarayıcıdan istek atmasına izin verilen frontend adresi (ör. `http://localhost:5173`); yoksa sunucu açılmaz | —          |
 
 `.env` GitHub'a gönderilmez; `.env.example` hangi değişkenlerin gerektiğini gösterir.
 
