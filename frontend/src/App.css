@@ -508,3 +508,31 @@ footer p {
     font-weight: 700;
   }
 }
+
+/* ---------- Oturum: menüde ad ve çıkış ---------- */
+.kullanici {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bosluk-s);
+  margin-left: auto;
+  color: #fff;
+}
+header nav button.cikis {
+  min-height: var(--dokunma);
+  padding: var(--bosluk-s) var(--bosluk-m);
+  font: inherit;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: var(--kose);
+  cursor: pointer;
+}
+header nav button.cikis:hover,
+header nav button.cikis:focus {
+  background: #fff;
+  color: var(--renk-ana);
+}
+.baskasina-ait {
+  color: var(--renk-metin-soluk);
+  font-size: 0.9rem;
+}

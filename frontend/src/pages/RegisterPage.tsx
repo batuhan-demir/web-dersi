@@ -1,5 +1,8 @@
-import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { useRef, useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { getErrorMessage, getErrorStatus } from "../api/client";
+import { register } from "../api/auth-service";
+import { useAuth } from "../context/AuthContext";
 
 interface RegisterErrors {
   name?: string;
@@ -9,15 +12,23 @@ interface RegisterErrors {
 }
 
 function RegisterPage() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [password2, setPassword2] = useState("");
   const [errors, setErrors] = useState<RegisterErrors>({});
-  const [sent, setSent] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const inFlight = useRef(false);
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    if (submitting || inFlight.current) {
+      return;
+    }
 
     const found: RegisterErrors = {};
 
@@ -38,13 +49,35 @@ function RegisterPage() {
     }
 
     setErrors(found);
-    setSent(Object.keys(found).length === 0);
+
+    if (Object.keys(found).length > 0) {
+      return;
+    }
+
+    inFlight.current = true;
+    setSubmitting(true);
+    setServerError("");
+
+    try {
+      await register(name.trim(), email, password);
+      await login(email, password);
+      navigate("/admin");
+    } catch (err) {
+      setServerError(getErrorStatus(err) === 409 ? "Bu e-posta zaten kayıtlı." : getErrorMessage(err));
+      inFlight.current = false;
+      setSubmitting(false);
+    }
   }
 
   return (
     <>
       <h2 className="bolum-baslik">Kayıt Ol</h2>
       <form className="form" onSubmit={handleSubmit} noValidate>
+        {serverError && (
+          <p className="mesaj mesaj--hata" role="alert">
+            {serverError}
+          </p>
+        )}
         <p>
           <label htmlFor="name">Ad Soyad</label>
           <input
@@ -98,9 +131,10 @@ function RegisterPage() {
           <span className="hata-metni">{errors.password2}</span>
         </p>
         <p>
-          <button type="submit">Kayıt ol</button>
+          <button type="submit" disabled={submitting}>
+            {submitting ? "Kayıt yapılıyor…" : "Kayıt ol"}
+          </button>
         </p>
-        {sent && <p className="mesaj mesaj-basari">Gerçek kayıt Sprint 10'da.</p>}
         <p className="baglantilar">
           <Link to="/login">Zaten hesabın var mı? Giriş yap</Link>
         </p>

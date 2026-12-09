@@ -1,13 +1,31 @@
-import { NavLink } from "react-router-dom";
+import { startTransition } from "react";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
-const menu = [
+const publicMenu = [
   { to: "/", label: "Ana Sayfa" },
   { to: "/events", label: "Etkinlikler" },
-  { to: "/admin", label: "Yönetim" },
-  { to: "/login", label: "Giriş" },
 ];
 
+const guestMenu = [
+  { to: "/login", label: "Giriş" },
+  { to: "/register", label: "Kayıt" },
+];
+
+const memberMenu = [{ to: "/admin", label: "Yönetim" }];
+
 function Navigation() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const menu = [...publicMenu, ...(user ? memberMenu : guestMenu)];
+
+  function handleLogout() {
+    startTransition(() => {
+      navigate("/");
+      logout();
+    });
+  }
+
   return (
     <nav>
       {menu.map((item) => (
@@ -15,6 +33,14 @@ function Navigation() {
           {item.label}
         </NavLink>
       ))}
+      {user && (
+        <span className="kullanici">
+          <span className="kullanici-adi">{user.name}</span>
+          <button type="button" className="cikis" onClick={handleLogout}>
+            Çıkış
+          </button>
+        </span>
+      )}
     </nav>
   );
 }
