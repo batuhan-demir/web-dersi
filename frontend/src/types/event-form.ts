@@ -11,3 +11,13 @@ export interface EventFormData {
 }
 
 export type EventFormErrors = Partial<Record<keyof EventFormData, string>>;
+
+export interface EventPayload {
+  title: string;
+  category: Category;
+  date: string;
+  time: string;
+  location: string;
+  capacity: number;
+  description: string;
+}

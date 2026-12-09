@@ -6,7 +6,7 @@ interface EventListProps {
   emptyText?: string;
 }
 
-function EventList({ events, emptyText = "" }: EventListProps) {
+function EventList({ events, emptyText = "Henüz etkinlik yok." }: EventListProps) {
   if (events.length === 0) {
     return <p className="sonuc">{emptyText}</p>;
   }
@@ -14,7 +14,7 @@ function EventList({ events, emptyText = "" }: EventListProps) {
   return (
     <section className="kartlar">
       {events.map((event) => (
-        <EventCard key={event.id} event={event} />
+        <EventCard key={event._id} event={event} />
       ))}
     </section>
   );

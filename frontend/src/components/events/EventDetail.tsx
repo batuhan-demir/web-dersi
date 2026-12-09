@@ -1,26 +1,21 @@
 import { Link } from "react-router-dom";
 import type { CampusEvent } from "../../types/campus-event";
-import { formatDate } from "../../utils/format-date";
+import { apiToInputDate, formatDate } from "../../utils/format-date";
 
 interface EventDetailProps {
   event: CampusEvent;
+  canEdit: boolean;
 }
 
-function EventDetail({ event }: EventDetailProps) {
+function EventDetail({ event, canEdit }: EventDetailProps) {
   return (
     <article className="detay">
-      {event.image && (
-        <figure>
-          <img src={event.image} alt={`${event.title} afişi`} width={500} height={800} />
-          <figcaption>Şekil 1: {event.title} afişi</figcaption>
-        </figure>
-      )}
       <div className="bilgi">
         <h2>Etkinlik Künyesi</h2>
         <dl className="kunye">
           <dt>Tarih</dt>
           <dd>
-            <time dateTime={`${event.date}T${event.time}`}>
+            <time dateTime={`${apiToInputDate(event.date)}T${event.time}`}>
               {formatDate(event.date)}, {event.time}
             </time>
           </dd>
@@ -37,9 +32,11 @@ function EventDetail({ event }: EventDetailProps) {
           <Link className="buton buton--ikincil" to="/events">
             ← Listeye dön
           </Link>
-          <Link className="buton" to={`/admin/${event.id}/edit`}>
-            Bu etkinliği güncelle
-          </Link>
+          {canEdit && (
+            <Link className="buton" to={`/admin/${event._id}/edit`}>
+              Bu etkinliği güncelle
+            </Link>
+          )}
         </p>
       </div>
     </article>

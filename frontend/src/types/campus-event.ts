@@ -1,13 +1,15 @@
 export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma";
 
+export const CATEGORIES: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
+
 export interface CampusEvent {
-  id: string;
+  _id: string;
   title: string;
   category: Category;
-  date: string; // YYYY-AA-GG
-  time: string; // SS:DD
+  date: string;
+  time: string;
   location: string;
   description: string;
   capacity: number;
-  image?: string; // afiş isteğe bağlı
+  owner: string;
 }

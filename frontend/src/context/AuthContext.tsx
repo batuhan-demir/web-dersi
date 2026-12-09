@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "../types/user";
 import * as authService from "../api/auth-service";
+import { getErrorStatus } from "../api/client";
 
 interface AuthContextValue {
   user: User | null;
@@ -29,8 +30,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(current);
         }
       })
-      .catch(() => {
-        localStorage.removeItem("token");
+      .catch((err) => {
+        if (getErrorStatus(err) === 401) {
+          localStorage.removeItem("token");
+        }
       })
       .finally(() => {
         if (active) {

@@ -1,19 +1,26 @@
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import type { Category } from "../../types/campus-event";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { CATEGORIES } from "../../types/campus-event";
 import type { EventFormData, EventFormErrors } from "../../types/event-form";
 import { validateEvent } from "../../utils/validate-event";
 
 interface EventFormProps {
   initialData: EventFormData;
   submitText: string;
+  submitting: boolean;
+  errorMessage: string;
   onSubmit: (data: EventFormData) => void;
 }
 
-const categories: Category[] = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
-
-function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
+function EventForm({ initialData, submitText, submitting, errorMessage, onSubmit }: EventFormProps) {
   const [data, setData] = useState<EventFormData>(initialData);
   const [errors, setErrors] = useState<EventFormErrors>({});
+  const inFlight = useRef(false);
+
+  useEffect(() => {
+    if (!submitting) {
+      inFlight.current = false;
+    }
+  }, [submitting]);
 
   function handleChange(e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) {
     setData({ ...data, [e.target.name]: e.target.value });
@@ -22,16 +29,26 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
+    if (submitting || inFlight.current) {
+      return;
+    }
+
     const found = validateEvent(data);
     setErrors(found);
 
     if (Object.keys(found).length === 0) {
+      inFlight.current = true;
       onSubmit(data);
     }
   }
 
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
+      {errorMessage && (
+        <p className="mesaj mesaj--hata" role="alert">
+          {errorMessage}
+        </p>
+      )}
       <p>
         <label htmlFor="title">Etkinlik Adı</label>
         <input
@@ -56,7 +73,7 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
           aria-invalid={errors.category ? true : undefined}
         >
           <option value="">Seçiniz</option>
-          {categories.map((c) => (
+          {CATEGORIES.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
@@ -130,7 +147,9 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
         <span className="hata-metni">{errors.description}</span>
       </p>
       <p>
-        <button type="submit">{submitText}</button>
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Gönderiliyor…" : submitText}
+        </button>
       </p>
     </form>
   );

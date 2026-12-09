@@ -36,12 +36,12 @@ npm run format   # prettier
 | `/` | HomePage | Tarihi en yakın 2 etkinlik |
 | `/events` | EventsPage | Tüm etkinlikler, arama ve kategori filtresi |
 | `/events/:id` | EventDetailPage | Tek etkinliğin detayı; id yoksa "Sayfa bulunamadı" |
-| `/login` | LoginPage | Giriş formu (sadece doğrulama, giriş yapılmaz) |
-| `/register` | RegisterPage | Kayıt formu (sadece doğrulama) |
+| `/login` | LoginPage | Giriş; başarılıysa token saklanır ve yönetim sayfasına geçilir, 401'de mesaj |
+| `/register` | RegisterPage | Kayıt; başarılıysa otomatik giriş, aynı e-postada 409 mesajı |
 | `/forgot-password` | ForgotPasswordPage | Şifre yenileme bağlantısı (demo) |
-| `/admin` | AdminPage | Etkinlik tablosu: yeni, düzenle, sil |
-| `/admin/new` | AddEventPage | Yeni etkinlik formu |
-| `/admin/:id/edit` | EditEventPage | Var olan etkinliği düzenleme formu |
+| `/admin` | AdminPage | Etkinlik tablosu (giriş ister); Düzenle ve Sil yalnız sahibine |
+| `/admin/new` | AddEventPage | Yeni etkinlik formu (giriş ister) |
+| `/admin/:id/edit` | EditEventPage | Düzenleme formu (giriş ister, yalnız sahibi) |
 | `*` | NotFoundPage | Eşleşmeyen adresler |
 
 Etkinlikler, kayıt ve giriş backend API'sinden gelir (Axios, tek ortak istemci `src/api/client.ts`). Giriş yapınca token `localStorage`'da tutulur ve korumalı isteklere `Authorization: Bearer` başlığıyla eklenir; yönetim, ekleme ve düzenleme sayfaları giriş ister, Düzenle ve Sil yalnızca etkinliğin sahibine görünür. Frontend ve backend aynı anda açık olmalı (iki terminal).
